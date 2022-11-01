@@ -1,7 +1,7 @@
-Tabjolt supports several custom parameters which are passed to the test class which uses it to execute the test with requirements based on the param values. Custom parameters are passed through the command line using the --z or --customParams switch. Custom parameters are used with specific jmx files eg:InteractVizLoadTest.jmx and Replay.jmx.
+Tabjolt supports several custom parameters which are passed to the test class which uses it to execute the test with requirements based on the param values. Custom parameters are passed through the command line using the --z or --customParams switch. Custom parameters are used with specific jmx files eg:**InteractVizLoadTest.jmx** and **Replay.jmx**.
 
-> With InteractVizLoadTest.jmx Tabjolt will execute parallel tests based on the thread count to perform login, GET request to URL, bootstrap(to load the view), perform interactions etc. To provide more flexibility to test various scenarios during viz load the custom params can be used to change the default.
->  e.g. RunTabjolt.bat --t=testplans\InteractVizLoadTest.jmx --z={interactWeight:0.5,vizPoolFile:Vizpool.csv,skipCacheRatio:0.4} 
+> With **InteractVizLoadTest.jmx** Tabjolt will execute parallel tests based on the thread count to perform login, GET request to URL, bootstrap(to load the view), perform interactions etc. To provide more flexibility to test various scenarios during viz load the custom params can be used to change the default.
+>  e.g. _RunTabjolt.bat --t=testplans\InteractVizLoadTest.jmx --z={interactWeight:0.5,vizPoolFile:Vizpool.csv,skipCacheRatio:0.4} _
 > The value of the --z or --customParams switch is specified in Json style - surrounded by curly braces, delimited by commas, name and value separated by colon.
 > > > * Parameter: interactWeight 
 > > > > * Used to specify the probability an interaction with the loaded viz is executed. 0 means interaction is never executed, 1 means interaction is always executed, 0.5 means half of the interactions are executed.
@@ -20,22 +20,16 @@ Tabjolt supports several custom parameters which are passed to the test class wh
 
 
 ## Replayer-specific Custom Parameters 
-These parameters go with a Replayer test execution, e.g. 
+These parameters go with a Replayer test execution, e.g.
 RunTabjolt.bat --t=testplans\Replay.jmx --z={replayFile:Replay_PublicVizpool3.json,loadMultiplier:1,refreshCache:no,disableSharedSessionsCache:no,skipAuth:yes}
-•	Parameter: replayFile 
-o	The Json file with sessions for the tool to replay.
-•	Parameter: startTime 
-o	Filter the sessions with start time no earlier than specified.
-•	Parameter: stopTime 
-o	Filter the sessions with start time no later than specified.
-•	Parameter: loadMultiplier 
-o	Multiply the load specified in the Json file by the specified value.
-•	Parameter: refreshCache 
-o	Specify whether cache should be refreshed during load replay. Supported values - yes or no.
-•	Parameter: disableSharedSessionsCache 
-o	Specify whether session cache should be disabled during load replay. Supported values - yes or no.
-•	Parameter: multiuserAuth 
-o	Specify whether multiple users should be authenticated during load replay. Supported values - yes or no.
-•	Parameter: skipAuth 
-o	Specify whether authentication should be skipped during load replay. Supported values - yes or no.
+
+> * *	Parameter: replayFile 
+> * > 	The Json file with sessions for the tool to replay.
+> * •	Parameter: loadMultiplier 
+>>  * o	Multiply the load specified in the Json file by the specified value.
+> * •	Parameter: refreshCache 
+>>  * o	Specify whether cache should be refreshed during load replay. Supported values - yes or no.
+> * •	Parameter: disableSharedSessionsCache 
+>>  * o	Specify whether session cache should be disabled during load replay. Supported values - yes or no.
+
 
