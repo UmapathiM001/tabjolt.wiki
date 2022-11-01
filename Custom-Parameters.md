@@ -23,13 +23,13 @@ Tabjolt supports several custom parameters which are passed to the test class wh
 These parameters go with a Replayer test execution, e.g.
 RunTabjolt.bat --t=testplans\Replay.jmx --z={replayFile:Replay_PublicVizpool3.json,loadMultiplier:1,refreshCache:no,disableSharedSessionsCache:no,skipAuth:yes}
 
-> * *	Parameter: replayFile 
-> * > 	The Json file with sessions for the tool to replay.
-> * •	Parameter: loadMultiplier 
->>  * o	Multiply the load specified in the Json file by the specified value.
-> * •	Parameter: refreshCache 
->>  * o	Specify whether cache should be refreshed during load replay. Supported values - yes or no.
-> * •	Parameter: disableSharedSessionsCache 
->>  * o	Specify whether session cache should be disabled during load replay. Supported values - yes or no.
+> *	Parameter: replayFile 
+>>* 	The Json file with sessions for the tool to replay.
+> *	Parameter: loadMultiplier 
+>>*	Multiply the load specified in the Json file by the specified value.
+> *	Parameter: refreshCache 
+>>*	Specify whether cache should be refreshed during load replay. Supported values - yes or no.
+> *	Parameter: disableSharedSessionsCache 
+>>*	Specify whether session cache should be disabled during load replay. Supported values - yes or no.
 
 
