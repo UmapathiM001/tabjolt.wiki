@@ -1,17 +1,18 @@
+
 Tabjolt supports several custom parameters which are passed to the test class which uses it to execute the test with requirements based on the param values. Custom parameters are passed through the command line using the --z or --customParams switch. Custom parameters are used with specific jmx files eg:**InteractVizLoadTest.jmx** and **Replay.jmx**.
 
 > With **InteractVizLoadTest.jmx** Tabjolt will execute parallel tests based on the thread count to perform login, GET request to URL, bootstrap(to load the view), perform interactions etc. To provide more flexibility to test various scenarios during viz load the custom params can be used to change the default.
->  e.g. _RunTabjolt.bat --t=testplans\InteractVizLoadTest.jmx --z={interactWeight:0.5,vizPoolFile:Vizpool.csv,skipCacheRatio:0.4} _
+>  e.g. **_RunTabjolt.bat --t=testplans\InteractVizLoadTest.jmx --z={interactWeight:0.5,vizPoolFile:Vizpool.csv,skipCacheRatio:0.4} _**
 > The value of the --z or --customParams switch is specified in Json style - surrounded by curly braces, delimited by commas, name and value separated by colon.
-> > > * Parameter: interactWeight 
+> > > * Parameter: **interactWeight **
 > > > > * Used to specify the probability an interaction with the loaded viz is executed. 0 means interaction is never executed, 1 means interaction is always executed, 0.5 means half of the interactions are executed.
-> > > * Parameter: skipCacheRatio 
+> > > * Parameter: **skipCacheRatio **
 > > > > * Used to specify the probability caches are skipped during viz load. 0 means cache is never skipped, 1 means cache is always skipped, 0.5 means cache is skipped half of the time.
-> > > * Parameter: forceLogin 
+> > > * Parameter: **forceLogin **
 > > > > * o	Used to require login to the server before viz load. Supported values - true or false.
-> > > * Parameter: vizPoolFile 
+> > > * Parameter: **vizPoolFile **
 > > > > * o	Used to override the pool of vizzes to load. File must exist in config folder of Tabjolt.
-> > > * Parameter: userPoolFile 
+> > > * Parameter: **userPoolFile **
 > > > > * o	Used to override the pool of users to use for login. File must exist in config folder of Tabjolt.
 
 > > The parameters interactWeight and skipCacheRatio are particularly useful to make test execution more realistic workload pattern. 
@@ -21,9 +22,9 @@ Tabjolt supports several custom parameters which are passed to the test class wh
 
 ## Replayer-specific Custom Parameters 
 These parameters go with a Replayer test execution, e.g.
-RunTabjolt.bat --t=testplans\Replay.jmx --z={replayFile:Replay_PublicVizpool3.json,loadMultiplier:1,refreshCache:no,disableSharedSessionsCache:no,skipAuth:yes}
+**_RunTabjolt.bat --t=testplans\Replay.jmx --z={replayFile:Replay_PublicVizpool3.json,loadMultiplier:1,refreshCache:no,disableSharedSessionsCache:no,skipAuth:yes}_**
 
-> *	Parameter: replayFile 
+> *	Parameter: **replayFile **
 >>* 	The Json file with sessions for the tool to replay.
 > *	Parameter: loadMultiplier 
 >>*	Multiply the load specified in the Json file by the specified value.
